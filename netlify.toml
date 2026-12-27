@@ -5,8 +5,9 @@
   publish = "dist"
 
 [build.environment]
-  # .node-version と揃えること。JSON の import で 22.12 以上が必要
-  NODE_VERSION = "26.5.0"
+  # Node のバージョンは .node-version を Netlify が読む。JSON の import で 22.12 以上、
+  # Map.groupBy / Object.groupBy で 21 以上が必要
+
   # sharp は手元で写真を変換するときにしか使わない。
   # ビルドは Node 標準機能だけで動くので devDependencies を入れない
   NPM_FLAGS = "--omit=dev"
