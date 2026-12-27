@@ -19,7 +19,7 @@ if [ ! -d "$dir" ]; then
   exit 1
 fi
 
-echo "proccessing..."
+echo "processing..."
 
 for file in "$dir"/*.jpg; do
   mime="$(file -b --mime-type "$file")"
