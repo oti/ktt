@@ -46,12 +46,19 @@ const sizes = [
 ];
 
 const outputsOf = (image) =>
-  sizes.map((size) => ({ path: join(photoDir, photoFilename(dateOfOriginal(image), size.prefix)), size }));
+  sizes.map((size) => ({
+    path: join(photoDir, photoFilename(dateOfOriginal(image), size.prefix)),
+    size,
+  }));
 
 const generate = (image, path, { resize, jpeg }) =>
   sharp(join(input, image)).resize(resize).jpeg(jpeg).toFile(path);
 
-const exists = (path) => fs.access(path).then(() => true, () => false);
+const exists = (path) =>
+  fs.access(path).then(
+    () => true,
+    () => false,
+  );
 
 // 元画像の指紋。mtime とサイズのどちらかが変われば中身が変わったとみなす
 const fingerprint = ({ mtimeMs, size }) => `${mtimeMs}:${size}`;

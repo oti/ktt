@@ -44,7 +44,10 @@ const empty = "<p>食べたTKGはありません。</p>";
 
 // 新しい順の日付を月ごとにまとめる。[{ year, month, dates }, ...]
 const groupByMonth = (dates) =>
-  [...Map.groupBy(dates, (date) => date.slice(0, 7)).values()].map((dates) => ({ ...parseDate(dates[0]), dates }));
+  [...Map.groupBy(dates, (date) => date.slice(0, 7)).values()].map((dates) => ({
+    ...parseDate(dates[0]),
+    dates,
+  }));
 
 // 月ごとに見出しを付けて並べる。sectionId は id の付け方がページで違うので受け取る
 const months = (groups, sectionId) =>
@@ -65,7 +68,9 @@ const months = (groups, sectionId) =>
 
 // 見出しなしで全部並べる
 const grid = (dates) =>
-  dates.length === 0 ? empty : ["<section>", `  <div class="grid">${thumbs(dates)}</div>`, "</section>"].join("\n");
+  dates.length === 0
+    ? empty
+    : ["<section>", `  <div class="grid">${thumbs(dates)}</div>`, "</section>"].join("\n");
 
 const all = groupByMonth(dates);
 const backToIndex = `<a href="/">インデックスへ戻る</a>`;
