@@ -31,10 +31,7 @@
   box-sizing: border-box;
 }
 
-a:link,
-a:visited,
-a:hover,
-a:active {
+a {
   color: var(--textLink);
   text-underline-position: under;
 }
@@ -80,11 +77,6 @@ h1 {
 
 h1 path {
   fill: var(--accent);
-}
-
-h1 + p {
-  font-size: var(--bodyFontSize);
-  font-weight: normal;
 }
 
 svg {
